@@ -1,0 +1,17 @@
+conda create -n analysis_env python=3.10 -y
+conda activate analysis_env
+pip install numpy==1.26.4 pandas==2.2.2 matplotlib==3.8.4 seaborn==0.13.2 pyinstaller
+
+pip freeze > requirements.txt
+pip install -r requirements.txt
+
+pyinstaller -F -w analysis_tool.py ^
+--hidden-import pandas ^
+--hidden-import numpy ^
+--hidden-import seaborn ^
+--hidden-import matplotlib ^
+--hidden-import matplotlib.pyplot ^
+--hidden-import matplotlib.backends.backend_tkagg ^
+--collect-all matplotlib ^
+--collect-all seaborn ^
+--add-data "C:\Windows\Fonts\times.ttf;fonts"
